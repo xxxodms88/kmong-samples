@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>올빼미 코드 세미나 샘플</title>
+<meta name="description" content="가상의 대학 코딩 동아리 겨울 세미나 신청 랜딩페이지 샘플입니다. 회차별 남은 자리를 보고 날짜를 골라 신청하는 폼이 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:#2343f5;--pink:#ffb4c8;--bg:light-dark(#ffffff,#10121f);--ink:light-dark(#171a2e,#eef0fb);--mute:light-dark(#555a75,#a9aecb);--soft:light-dark(#eef1ff,#1a1e35);--line:light-dark(#d7dbf0,#2b3052)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(40px,5vw,76px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+.tag{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:6px 16px}
+.top{background:var(--blue);color:#fff}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px max(5vw,16px)}
+nav b{font:24px/1 "Black Han Sans",sans-serif}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1,h2{font-family:"Black Han Sans",sans-serif;font-weight:400;line-height:1.08;margin:0 0 14px}
+h1{font-size:clamp(40px,6vw,66px)}
+h2{font-size:clamp(30px,3.6vw,42px)}
+.hero p{font-size:18px;max-width:30em;color:#e4e8ff}
+.when{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.when span{background:#ffffff22;border-radius:999px;padding:6px 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--pink);color:#171a2e;font:700 16px "Noto Sans KR",sans-serif;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid #ffcf3d;outline-offset:3px}
+.sub{color:var(--mute);max-width:42em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;margin-top:20px}
+.learn div{border-left:4px solid var(--blue);padding-left:14px}
+.learn h3{margin:0 0 4px;font-size:19px}.learn p{margin:0;color:var(--mute)}
+.soft{background:var(--soft)}
+.tl{margin-top:20px;display:grid;gap:8px}
+.slot{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;align-items:stretch}
+.slot b{padding-top:10px}
+.slot div{background:var(--bg);border-radius:8px;padding:10px 14px}
+.slot.br div{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.host{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:20px}
+.host div{display:flex;gap:14px;align-items:center}
+.av{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:28px "Black Han Sans",sans-serif;color:#fff}
+.host p{margin:0;color:var(--mute)}
+.apply{background:var(--blue);color:#fff}
+.apply .sub{color:#dfe4ff}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0 6px;border:0;padding:0}
+.dates legend{font-weight:700;margin-bottom:8px}
+.dt{position:relative;display:block;cursor:pointer}
+.dt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.dt span{display:block;background:#ffffff18;border:2px solid #ffffff44;border-radius:12px;padding:14px 16px;min-height:96px}
+.dt strong{display:block;font-size:22px}
+.dt input:checked+span{background:#fff;color:#171a2e;border-color:#fff}
+.dt input:focus-visible+span{outline:3px solid #ffcf3d;outline-offset:2px}
+.dt input:disabled+span{opacity:.45;cursor:not-allowed}
+.seat{height:6px;border-radius:3px;background:#ffffff33;margin-top:8px;overflow:hidden}
+.seat i{display:block;height:100%;background:var(--pink)}
+form{display:grid;gap:16px;max-width:760px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+label.f{font-weight:500;display:grid;gap:6px}
+input,select{font:16px "Noto Sans KR",sans-serif;padding:12px;border:0;border-radius:8px;min-height:48px;background:#fff;color:#171a2e}
+#done{display:none;background:#fff;color:#171a2e;padding:14px 16px;border-radius:8px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:500;font-size:17px}
+details p{margin:8px 0 0;color:var(--mute)}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute)}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="tag">포트폴리오 샘플 페이지입니다. 동아리, 진행자, 장소, 일정은 모두 가상입니다.</div>
+<div class="top">
+<nav><b>올빼미 코드</b><ul><li><a href="#about">소개</a></li><li><a href="#time">시간표</a></li><li><a href="#apply">신청</a></li><li><a href="#place">장소</a></li></ul></nav>
+<section class="band" style="padding-top:8px"><div class="in hero">
+  <div>
+    <h1>하루 만에 내 첫 웹서비스 올리기</h1>
+    <p>코딩을 처음 해 보는 사람도 끝날 때는 자기 주소로 접속되는 페이지를 하나 갖고 돌아가요. 노트북만 들고 오세요.</p>
+    <div class="when"><span>2027년 1월 토요일 세 번</span><span>13:00 – 18:00</span><span>회차당 20명</span></div>
+    <a class="btn" href="#apply">날짜 고르고 신청하기</a>
+  </div>
+  <svg viewBox="0 0 500 380" role="img" aria-label="노트북 앞에 앉은 올빼미">
+    <ellipse cx="250" cy="352" rx="220" ry="18" fill="#00000033"/>
+    <path d="M60 330h380l-24 20H84z" fill="#c9cfee"/>
+    <rect x="100" y="150" width="300" height="180" rx="12" fill="#11163a"/>
+    <rect x="114" y="164" width="272" height="152" rx="6" fill="#1b2370"/>
+    <g stroke-linecap="round" stroke-width="8">
+      <path d="M134 190h70M216 190h50" stroke="#ffb4c8"/>
+      <path d="M150 214h110M150 238h60M222 238h80" stroke="#8fa2ff"/>
+      <path d="M150 262h140M134 286h40" stroke="#ffcf3d"/>
+    </g>
+    <path d="M330 150c-6-60 10-110 60-118 50 8 66 58 60 118z" fill="#7a5233"/>
+    <path d="M350 40l-10-28 30 18zM430 40l10-28-30 18z" fill="#7a5233"/>
+    <path d="M360 150c-2-40 6-70 30-76 24 6 32 36 30 76z" fill="#c69a6d"/>
+    <circle cx="366" cy="74" r="22" fill="#fff"/><circle cx="414" cy="74" r="22" fill="#fff"/>
+    <circle cx="370" cy="76" r="10" fill="#171a2e"/><circle cx="410" cy="76" r="10" fill="#171a2e"/>
+    <circle cx="373" cy="72" r="3" fill="#fff"/><circle cx="413" cy="72" r="3" fill="#fff"/>
+    <path d="M384 92l6 12 6-12z" fill="#ffcf3d"/>
+    <path d="M330 150c-14-10-28-6-34 6l40 6z" fill="#5c3c22"/>
+  </svg>
+</div></section>
+</div>
+
+<section class="band" id="about"><div class="in two">
+  <div><h2>세미나 소개</h2></div>
+  <div>
+    <p>올빼미 코드는 밤에 모여 뭔가를 만드는 학생 개발 동아리예요. 겨울방학마다 동아리 밖 학생들을 위한 하루짜리 세미나를 엽니다.</p>
+    <p>이번 주제는 HTML과 CSS로 자기소개 페이지를 만들고, 무료 호스팅에 올려 친구에게 주소를 보내는 것까지예요. 이론 설명은 짧게 하고, 대부분 시간은 직접 만들어요.</p>
+  </div>
+</div></section>
+
+<section class="band soft"><div class="in">
+  <h2>이날 배우는 것</h2>
+  <div class="learn">
+    <div><h3>페이지 뼈대 짜기</h3><p>제목, 사진, 링크가 들어간 HTML 한 장.</p></div>
+    <div><h3>보기 좋게 꾸미기</h3><p>색과 글꼴, 휴대폰에서도 깨지지 않는 배치.</p></div>
+    <div><h3>인터넷에 올리기</h3><p>무료 호스팅에 올려 내 주소 받기.</p></div>
+    <div><h3>고치고 다시 올리기</h3><p>수정한 내용이 바로 반영되는 흐름 익히기.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="time"><div class="in">
+  <h2>당일 시간표</h2>
+  <p class="sub">세 회차 모두 같은 내용으로 진행해요.</p>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band soft"><div class="in">
+  <h2>진행하는 사람들</h2>
+  <p class="sub">동아리 운영진이 조를 나눠 옆에서 같이 봐 드려요. 아래는 예시 인물입니다.</p>
+  <div class="host" id="host"></div>
+</div></section>
+
+<section class="band apply" id="apply"><div class="in">
+  <h2>날짜 고르고 신청하기</h2>
+  <p class="sub">회차마다 남은 자리가 실시간으로 줄어들어요. 실제 제작 시에는 신청하면 확인 메일이 자동으로 가고, 운영진에게도 알림이 옵니다.</p>
+  <form id="f">
+    <fieldset class="dates"><legend>회차</legend><div id="dates" style="display:contents"></div></fieldset>
+    <div class="row">
+      <label class="f">이름<input id="name" required autocomplete="name"></label>
+      <label class="f">이메일<input id="email" type="email" required autocomplete="email"></label>
+    </div>
+    <div class="row">
+      <label class="f">코딩 경험<select id="exp"><option>처음이에요</option><option>조금 해 봤어요</option><option>수업에서 배웠어요</option></select></label>
+      <label class="f">노트북<select id="laptop"><option>가져갈게요</option><option>빌려야 해요</option></select></label>
+    </div>
+    <button class="btn" type="submit">신청하기</button>
+    <p id="done" role="status"></p>
+  </form>
+</div></section>
+
+<section class="band" id="place"><div class="in two">
+  <div><h2>장소</h2></div>
+  <div>
+    <p>가상대학교 공학관 3층 실습실 (가상 장소)<br>정문에서 걸어서 7분, 건물 1층 안내데스크에서 이름을 말하면 올라오실 수 있어요.</p>
+    <p>문의: owlcode@example.com (예시 주소)</p>
+  </div>
+</div></section>
+
+<section class="band soft"><div class="in">
+  <h2>자주 묻는 질문</h2>
+  <div id="faq"></div>
+</div></section>
+
+<footer>올빼미 코드는 랜딩페이지 제작 포트폴리오를 위해 만든 가상의 동아리입니다. 이 구성은 PREMIUM 패키지(10개 섹션, 날짜 선택 신청, 확인 메일, 방문 통계) 예시예요.</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const slots=[["13:00","인사, 오늘 만들 것 미리 보기"],["13:20","HTML로 자기소개 페이지 뼈대 만들기"],["14:20","쉬는 시간",1],["14:30","CSS로 꾸미고 휴대폰 화면 맞추기"],["15:40","간식과 쉬는 시간",1],["16:00","무료 호스팅에 올리고 내 주소 받기"],["17:00","서로 페이지 구경하고 한 가지씩 고치기"],["17:40","다음 동아리 활동 안내, 마무리"]];
+$("tl").innerHTML=slots.map(([t,d,b])=>`<div class="slot${b?" br":""}"><b>${t}</b><div>${d}</div></div>`).join("");
+const hosts=[["민","#2343f5","김민서","HTML 파트, 1조 담당"],["준","#e0567a","박준호","CSS 파트, 2조 담당"],["하","#d49a12","이하늘","호스팅 파트, 3조 담당"]];
+$("host").innerHTML=hosts.map(([a,c,n,r])=>`<div><span class="av" style="background:${c}">${a}</span><span><b>${n}</b><p>${r}</p></span></div>`).join("");
+const cap=20,dates=[[2027,0,9,8],[2027,0,16,15],[2027,0,23,20]];
+const now=new Date();now.setHours(0,0,0,0);
+$("dates").innerHTML=dates.map(([y,m,d,taken],i)=>{const day=new Date(y,m,d),left=cap-taken,off=left<=0||day<now;const wd="일월화수목금토"[day.getDay()];return `<label class="dt"><input type="radio" name="date" id="date${i}" value="${m+1}월 ${d}일" ${off?"disabled":""} ${i==0&&!off?"checked":""}><span><strong>${m+1}월 ${d}일 (${wd})</strong>${left<=0?"마감됐어요":day<now?"지난 회차":`남은 자리 ${left}석`}<span class="seat"><i style="width:${taken/cap*100}%"></i></span></span></label>`}).join("");
+const f=$("f"),done=$("done");
+f.addEventListener("submit",e=>{e.preventDefault();const pick=f.querySelector("input[name=date]:checked");if(!pick){done.textContent="신청할 회차를 먼저 골라 주세요.";done.style.display="block";return}done.textContent=`${$("name").value.trim()}님, ${pick.value} 회차 신청을 받았어요. 샘플 페이지라 실제로 전송되지는 않아요.`;done.style.display="block";f.reset();});
+const faq=[["비전공자도 들을 수 있나요?","네, 신청자 대부분이 코딩을 처음 해 보는 분들이에요. 조마다 운영진이 한 명씩 붙어요."],["참가비가 있나요?","무료예요. 간식은 동아리에서 준비합니다."],["노트북이 없으면요?","신청할 때 '빌려야 해요'를 고르면 실습실 노트북을 자리에 준비해 둘게요."],["신청을 취소하고 싶어요","확인 메일의 취소 링크를 누르면 자리가 다음 사람에게 돌아가요."]];
+$("faq").innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+}
+</script>
+</body>
+</html>
