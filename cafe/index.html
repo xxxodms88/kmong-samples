@@ -91,6 +91,7 @@ section{padding-block:clamp(88px,11vw,160px)}
 .say{font:600 clamp(28px,3.1vw,44px)/1.55 var(--kr);letter-spacing:-.02em;margin:0}
 .say .w{color:color-mix(in srgb,var(--ink) 20%,transparent);transition:color .25s}
 .say .w.on{color:var(--ink)}
+.story .facts{margin-top:44px;max-width:34em}
 .story .note{margin-top:36px;color:var(--muted);font-size:16px;max-width:32em}
 .story .pic{grid-column:9/span 4;aspect-ratio:3/4;overflow:hidden}
 .story .pic img{height:118%;will-change:transform}
@@ -107,7 +108,7 @@ section{padding-block:clamp(88px,11vw,160px)}
 .list .pr{font-size:16px;font-variant-numeric:tabular-nums;color:var(--muted)}
 .list small{grid-column:2/-1;font-size:16px;color:var(--muted);max-height:0;opacity:0;overflow:hidden;transition:max-height .4s,opacity .4s}
 .list button[aria-pressed=true]{padding-left:14px}
-.list button[aria-pressed=true] small{max-height:3.4em;opacity:1}
+.list button[aria-pressed=true] small{max-height:6em;opacity:1}
 .list button[aria-pressed=true] .no{color:var(--sun)}
 .list button:hover b{color:var(--sun)}
 .list button:focus-visible{outline:2px solid var(--sun);outline-offset:-2px}
@@ -203,7 +204,7 @@ footer{background:var(--esp);color:#e8e0d3;padding:80px 0 28px}
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
-<p class="notice">매주 화요일 아침, 새로 볶은 원두가 들어와요.</p>
+<p class="notice">이번 달 드립 원두는 에티오피아 구지와 콜롬비아 우일라예요.</p>
 <header id="hd">
  <div class="wrap bar">
   <nav aria-label="주요 메뉴"><ul><li><a href="#story">이야기</a></li><li><a href="#menu">메뉴</a></li><li><a href="#space">공간</a></li><li><a href="#visit">오시는 길</a></li></ul></nav>
@@ -219,7 +220,7 @@ footer{background:var(--esp);color:#e8e0d3;padding:80px 0 28px}
   <span class="en">coffee, light and slow afternoons</span>
   <h1 data-flex><span class="ln"><span>볕이 오래 머무는</span></span><span class="ln"><span>연남동 작은 카페</span></span></h1>
   <div class="row">
-   <p class="sub">창이 남쪽으로 나 있어서 오후 네 시까지 테이블 위에 햇빛이 들어요.</p>
+   <p class="sub">매장에서 볶은 원두로 커피를 내리고, 디저트는 매일 아침 직접 구워요. 홍대입구역에서 걸어서 8분이에요.</p>
    <a class="btn" href="#menu">오늘의 메뉴 보기<span aria-hidden="true">→</span></a>
   </div>
  </div>
@@ -227,16 +228,21 @@ footer{background:var(--esp);color:#e8e0d3;padding:80px 0 28px}
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="track">
- <span>Slow coffee</span><span class="ko">창가 여섯 자리</span><span>Baked every morning</span><span class="ko">오전 열한 시에 문을 열어요</span><span>Yeonnam, Seoul</span><span class="ko">화요일엔 새 원두</span>
- <span>Slow coffee</span><span class="ko">창가 여섯 자리</span><span>Baked every morning</span><span class="ko">오전 열한 시에 문을 열어요</span><span>Yeonnam, Seoul</span><span class="ko">화요일엔 새 원두</span>
+ <span>Roasted in store</span><span class="ko">수요일부터 일요일까지</span><span>Baked every morning</span><span class="ko">원두 200g 포장 판매</span><span>Yeonnam, Seoul</span><span class="ko">디카페인 변경 가능</span>
+ <span>Roasted in store</span><span class="ko">수요일부터 일요일까지</span><span>Baked every morning</span><span class="ko">원두 200g 포장 판매</span><span>Yeonnam, Seoul</span><span class="ko">디카페인 변경 가능</span>
 </div></div>
 
 <section id="story" class="story">
  <div class="wrap">
   <div class="copy">
-   <span class="label">Our day</span>
-   <h2 class="say" id="say">하루에 원두 2kg만 볶고, 볶은 만큼만 내려요. 창가 여섯 자리는 예약을 받지 않아요. 먼저 오시는 분의 자리예요.</h2>
-   <p class="note">노트북 작업은 평일 오후 세 시까지만 부탁드려요. 그다음부터는 천천히 머무는 손님들의 시간이에요.</p>
+   <span class="label">Before you visit</span>
+   <h2 class="say" id="say">좌석은 22석이에요. 예약 없이 오시는 순서대로 안내해요.</h2>
+   <dl class="hours facts">
+    <dt>좌석</dt><dd>창가 바 6석, 테이블 12석, 소파 4석</dd>
+    <dt>콘센트</dt><dd>창가 바 자리에만 있어요</dd>
+    <dt>노트북</dt><dd>평일 15시까지 가능해요</dd>
+    <dt>주문</dt><dd>1인 1음료, 마지막 주문 19:30</dd>
+   </dl>
   </div>
   <div class="pic"><img id="storyImg" src="assets/img/story.jpg" alt="창으로 비스듬히 들어온 햇빛이 비친 창가 자리" loading="lazy"></div>
  </div>
@@ -244,15 +250,15 @@ footer{background:var(--esp);color:#e8e0d3;padding:80px 0 28px}
 
 <section id="menu" class="menu">
  <div class="wrap">
-  <div class="head"><div><span class="label">Menu</span><h2>커피와 디저트</h2></div><p>디저트는 매일 아침 매장에서 구워요.</p></div>
+  <div class="head"><div><span class="label">Menu</span><h2>커피와 디저트</h2></div><p>디카페인과 오트밀크는 500원 추가돼요.</p></div>
   <div class="grid">
    <ul class="list" id="list">
-    <li><button type="button" aria-pressed="true"><span class="no">01</span><b>오늘의 핸드드립</b><span class="pr">7,000원</span><small>에티오피아와 콜롬비아 중 그날 고른 원두로 내려요.</small></button></li>
-    <li><button type="button" aria-pressed="false"><span class="no">02</span><b>카페라테</b><span class="pr">5,500원</span><small>고소한 블렌드에 우유를 얇게 올렸어요.</small></button></li>
-    <li><button type="button" aria-pressed="false"><span class="no">03</span><b>볕결 크림라테</b><span class="pr">6,500원</span><small>흑당 크림을 얹은 아이스 라테예요. 가장 많이 찾으세요.</small></button></li>
-    <li><button type="button" aria-pressed="false"><span class="no">04</span><b>말차라테</b><span class="pr">6,000원</span><small>제주 말차를 주문받고 바로 저어서 만들어요.</small></button></li>
-    <li><button type="button" aria-pressed="false"><span class="no">05</span><b>버터 스콘</b><span class="pr">4,000원</span><small>오전 열한 시에 첫 판이 나와요.</small></button></li>
-    <li><button type="button" aria-pressed="false"><span class="no">06</span><b>바스크 치즈케이크</b><span class="pr">7,000원</span><small>하루 열두 조각만 만들어요.</small></button></li>
+    <li><button type="button" aria-pressed="true"><span class="no">01</span><b>오늘의 핸드드립</b><span class="pr">7,000원</span><small>에티오피아 구지(자스민, 복숭아)와 콜롬비아 우일라(초콜릿, 견과) 중에 골라 주세요. 핫, 아이스 모두 돼요.</small></button></li>
+    <li><button type="button" aria-pressed="false"><span class="no">02</span><b>카페라테</b><span class="pr">5,500원</span><small>브라질과 콜롬비아를 섞은 볕결 블렌드 2샷에 우유를 넣어요. 쓴맛이 적고 고소해요.</small></button></li>
+    <li><button type="button" aria-pressed="false"><span class="no">03</span><b>흑당 크림라테</b><span class="pr">6,500원</span><small>흑당 시럽을 넣은 라테 위에 무가당 생크림을 올려요. 아이스로만 나가요.</small></button></li>
+    <li><button type="button" aria-pressed="false"><span class="no">04</span><b>말차라테</b><span class="pr">6,000원</span><small>제주산 말차 4g을 주문받고 바로 풀어요. 단맛은 덜 달게 조절할 수 있어요.</small></button></li>
+    <li><button type="button" aria-pressed="false"><span class="no">05</span><b>크림치즈 데니시</b><span class="pr">4,500원</span><small>버터를 여러 겹 접은 반죽에 크림치즈 필링을 채워요. 첫 판은 11시에 나와요.</small></button></li>
+    <li><button type="button" aria-pressed="false"><span class="no">06</span><b>바스크 치즈케이크</b><span class="pr">7,000원</span><small>크림치즈, 생크림, 달걀, 설탕만 넣어요. 겉은 진하게 굽고 속은 촉촉해요. 하루 12조각이에요.</small></button></li>
    </ul>
    <div class="show" id="show">
     <img class="on" src="assets/img/m-drip.jpg" alt="핸드드립 주전자로 커피를 내리는 모습">
@@ -268,13 +274,13 @@ footer{background:var(--esp);color:#e8e0d3;padding:80px 0 28px}
 
 <section id="space" class="gal">
  <div class="pin">
-  <div class="head"><div><span class="label">The space</span><h2>창가의 하루</h2></div><p>문을 열 때부터 해 질 녘까지, 빛이 자리를 옮겨 다녀요.</p></div>
+  <div class="head"><div><span class="label">The space</span><h2>자리 둘러보기</h2></div><p>1층 한 층이에요. 유아 의자가 1개 있어요.</p></div>
   <div class="rail" id="rail">
-   <figure class="p"><div class="fr"><img src="assets/img/g1.jpg" alt="오전 햇빛이 드는 창가 소파 자리" loading="lazy"></div><figcaption>11:00</figcaption></figure>
-   <figure class="l"><div class="fr"><img src="assets/img/g3.jpg" alt="바리스타가 스팀 피처를 들고 있는 손" loading="lazy"></div><figcaption>12:30</figcaption></figure>
-   <figure class="p"><div class="fr"><img src="assets/img/g2.jpg" alt="식물 너머로 보이는 창가 테이블" loading="lazy"></div><figcaption>14:00</figcaption></figure>
-   <figure class="l"><div class="fr"><img src="assets/img/g5.jpg" alt="통창 앞에 나란히 놓인 바 의자" loading="lazy"></div><figcaption>15:30</figcaption></figure>
-   <figure class="p"><div class="fr"><img src="assets/img/g4.jpg" alt="늦은 오후 빛이 드는 창틀과 화분" loading="lazy"></div><figcaption>17:00</figcaption></figure>
+   <figure class="p"><div class="fr"><img src="assets/img/g1.jpg" alt="오전 햇빛이 드는 창가 소파 자리" loading="lazy"></div><figcaption>소파 자리</figcaption></figure>
+   <figure class="l"><div class="fr"><img src="assets/img/g3.jpg" alt="바리스타가 스팀 피처를 들고 있는 손" loading="lazy"></div><figcaption>에스프레소 바</figcaption></figure>
+   <figure class="p"><div class="fr"><img src="assets/img/g2.jpg" alt="식물 너머로 보이는 창가 테이블" loading="lazy"></div><figcaption>창가 테이블</figcaption></figure>
+   <figure class="l"><div class="fr"><img src="assets/img/g5.jpg" alt="통창 앞에 나란히 놓인 바 의자" loading="lazy"></div><figcaption>창가 바 6석</figcaption></figure>
+   <figure class="p"><div class="fr"><img src="assets/img/g4.jpg" alt="늦은 오후 빛이 드는 창틀과 화분" loading="lazy"></div><figcaption>안쪽 2인석</figcaption></figure>
   </div>
   <div class="bar-p" aria-hidden="true"><i id="prog"></i></div>
  </div>
@@ -283,7 +289,7 @@ footer{background:var(--esp);color:#e8e0d3;padding:80px 0 28px}
 <section class="wide" id="wide">
  <div class="pin">
   <div class="clip" id="clip"><img src="assets/img/wide.jpg" alt="어두운 원목 테이블 위에 놓인 커피와 디저트" loading="lazy"></div>
-  <p>천천히 마시고,<br>오래 앉아 있다 가세요.</p>
+  <p>원두는 200g씩 포장해 드려요.<br>16,000원부터예요.</p>
  </div>
 </section>
 
@@ -303,6 +309,7 @@ footer{background:var(--esp);color:#e8e0d3;padding:80px 0 28px}
      <p>홍대입구역 3번 출구에서 걸어서 8분이에요.</p>
      <p>경의선숲길이 끝나는 골목, 하얀 차양이 있는 1층이에요.</p>
      <p>주차 자리는 없어요. 근처 공영주차장을 이용해 주세요.</p>
+     <p>반려동물은 이동장에 넣어 오시면 함께 들어올 수 있어요.</p>
     </div>
    </div>
    <div class="pic"><img src="assets/img/visit.jpg" alt="라탄 의자와 원목 바가 놓인 따뜻한 조명의 매장 안" loading="lazy"></div>
@@ -314,7 +321,7 @@ footer{background:var(--esp);color:#e8e0d3;padding:80px 0 28px}
 <footer>
  <div class="wrap">
   <div class="foot">
-   <p class="a"><a href="https://map.naver.com/p/search/%EC%97%B0%EB%82%A8%EB%8F%99">서울 마포구 연남동</a><small>수요일부터 일요일까지 열어요. 월요일과 화요일은 쉬어요.</small></p>
+   <p class="a"><a href="https://map.naver.com/p/search/%EC%97%B0%EB%82%A8%EB%8F%99">서울 마포구 연남동</a><small>수요일부터 일요일까지 열어요. 마지막 주문은 19:30이에요.</small></p>
    <ul><li><a class="lnk" href="#story">이야기</a></li><li><a class="lnk" href="#menu">메뉴</a></li></ul>
    <ul><li><a class="lnk" href="#space">공간</a></li><li><a class="lnk" href="#visit">오시는 길</a></li></ul>
   </div>
