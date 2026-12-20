@@ -6,36 +6,39 @@
 <title>올빼미 코드 세미나 샘플</title>
 <meta name="description" content="대학 코딩 동아리 겨울 세미나 신청 랜딩페이지 샘플입니다. 회차별 남은 자리를 보고 날짜를 골라 신청하는 폼이 있습니다.">
 <meta name="theme-color" content="#121726">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/suit-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"SUIT";font-weight:400;src:url(assets/fonts/suit-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"SUIT";font-weight:700;src:url(assets/fonts/suit-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"SUIT";font-weight:800;src:url(assets/fonts/suit-800.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"SUIT";font-weight:900;src:url(assets/fonts/suit-900.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"JetBrains Mono";font-weight:400 700;src:url(assets/fonts/mono.woff2) format("woff2");font-display:swap}
 :root{--night:#121726;--night2:#1b2236;--bg:#f7f6f2;--paper:#eceae3;--ink:#161b28;--muted:#454b58;--amber:#f0a030;--amber-d:#7f4a00;--line:#161b2822;--wrap:min(1180px,100% - 2*max(5vw,20px))}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "SUIT",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit}
 .wrap{width:var(--wrap);margin-inline:auto}
 .skip{position:absolute;left:12px;top:-60px;background:var(--amber);color:var(--ink);padding:10px 16px;z-index:20}
 .skip:focus{top:12px}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-h1,h2,h3{font-family:"IBM Plex Sans KR",sans-serif;font-weight:700;line-height:1.25;margin:0;letter-spacing:-.02em}
+h1,h2,h3{font-family:"SUIT",sans-serif;font-weight:900;line-height:1.25;margin:0;letter-spacing:-.02em}
 h1{font-size:clamp(40px,5vw,68px)}
 h2{font-size:clamp(30px,3.2vw,44px);margin-bottom:16px}
-h3{font-size:20px}
+h3{font-size:20px;font-weight:800}
 p{margin:0 0 14px}
 .sub{color:var(--muted);max-width:34em}
 header{position:sticky;top:0;z-index:10;background:var(--night);color:#fff;border-bottom:1px solid #ffffff14}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.logo{font:700 20px/1 "IBM Plex Sans KR",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo{font:700 20px/1 "SUIT",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
 .logo i{width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:16px 0 0 var(--amber)}
 .logo span{margin-left:16px}
 nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
 nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:500;color:#d7dbe6;background:linear-gradient(currentColor,currentColor) 12px calc(100% - 10px)/0 1.5px no-repeat;transition:background-size .25s,color .2s}
 nav a:hover{background-size:calc(100% - 24px) 1.5px;color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:8px;background:var(--amber);color:var(--ink);font:700 17px/1 "Noto Sans KR",sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:8px;background:var(--amber);color:var(--ink);font:700 17px/1 "SUIT",sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-2px);background:#ffb54d}
 .btn:active{transform:translateY(0) scale(.98)}
 nav a.btn{background-image:none;color:var(--ink);margin-left:8px;min-height:44px;padding:0 18px;font-size:15px}
@@ -99,7 +102,7 @@ form{display:grid;gap:22px;margin-top:32px}
 .dt input:checked+.box{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
 .dt input:focus-visible+.box{outline:3px solid var(--amber);outline-offset:3px}
 .dt input:disabled+.box{opacity:.45;transform:none}
-.dt strong{display:block;font:700 19px/1.4 "IBM Plex Sans KR",sans-serif;color:#fff}
+.dt strong{display:block;font:700 19px/1.4 "SUIT",sans-serif;color:#fff}
 .dt small{font-size:15px;color:#d7dbe6}
 .seat{display:block;height:6px;border-radius:3px;background:#ffffff22;margin-top:12px;overflow:hidden}
 .seat i{display:block;height:100%;background:var(--amber)}
@@ -109,7 +112,7 @@ input,select{font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid #f
 input:focus,select:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px #f0a03055}
 #done{display:none;background:var(--night2);border-left:4px solid var(--amber);padding:14px 16px;margin:0;color:#fff}
 .place .frame{aspect-ratio:4/3}
-.place .big{font:700 clamp(24px,2.4vw,32px)/1.35 "IBM Plex Sans KR",sans-serif;margin-bottom:12px}
+.place .big{font:700 clamp(24px,2.4vw,32px)/1.35 "SUIT",sans-serif;margin-bottom:12px}
 details{border-top:1px solid var(--line)}
 details:last-of-type{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-weight:700;font-size:18px}
@@ -137,8 +140,8 @@ footer p{margin:0 0 6px}
 <section class="hero"><div class="wrap">
   <div class="txt">
     <h1>하루 만에 내 첫 웹서비스 올리기</h1>
-    <p class="lead">코딩을 처음 해 보는 사람도 끝날 때는 자기 주소로 접속되는 페이지를 하나 갖고 돌아가요. 노트북만 들고 오세요.</p>
-    <ul class="when"><li>2027년 1월 토요일 세 번</li><li>13:00 – 18:00</li><li>회차당 20명, 무료</li></ul>
+    <p class="lead">비전공자, 코딩 처음인 사람 환영해요. 다섯 시간 뒤에는 친구에게 보낼 수 있는 내 주소가 생깁니다. 노트북만 챙겨 오세요.</p>
+    <ul class="when"><li>1월 9일 · 16일 · 23일 토요일</li><li>13:00 – 18:00</li><li>회차당 20명 선착순, 무료</li></ul>
     <div><a class="btn" href="#apply">날짜 고르고 신청하기</a></div>
   </div>
   <div class="work" role="img" aria-label="수업에서 만드는 자기소개 페이지의 코드와 휴대폰에서 본 결과 화면">
@@ -163,15 +166,15 @@ footer p{margin:0 0 6px}
 <section class="about" id="about"><div class="wrap split">
   <div>
     <h2>세미나 소개</h2>
-    <p>올빼미 코드는 밤에 모여 뭔가를 만드는 학생 개발 동아리예요. 겨울방학마다 동아리 밖 학생들을 위한 하루짜리 세미나를 엽니다.</p>
-    <p>이번 주제는 HTML과 CSS로 자기소개 페이지를 만들고, 무료 호스팅에 올려 친구에게 주소를 보내는 것까지예요. 이론 설명은 짧게 하고 대부분 시간은 직접 만들어요.</p>
+    <p>올빼미 코드는 밤마다 모여 뭔가를 만드는 학생 개발 동아리예요. 겨울방학마다 동아리 밖 학생들을 위해 하루짜리 세미나를 열고, 이번이 네 번째예요.</p>
+    <p>이번 주제는 HTML과 CSS로 자기소개 페이지를 만들고, 무료 호스팅에 올려 친구에게 주소를 보내는 것까지예요. 설명은 10분을 넘기지 않고, 나머지는 운영진이 옆에 앉아 같이 만들어요.</p>
   </div>
   <div class="frame"><img src="assets/img/photo-f61739578-960.jpg" srcset="assets/img/photo-f61739578-960.jpg 960w, assets/img/photo-f61739578.jpg 1280w" sizes="(max-width: 900px) 100vw, 45vw" width="960" height="640" alt="책 더미 옆 책상에 놓인 노트북과 스탠드" loading="lazy" data-source="stand-in"></div>
 </div></section>
 
 <section class="learn" id="learn"><div class="wrap">
   <h2>이날 배우는 것</h2>
-  <p class="sub">끝날 때 손에 남는 건 내 주소 하나예요.</p>
+  <p class="sub">이론 시험도 과제도 없어요. 끝날 때 손에 남는 건 내 주소 하나예요.</p>
   <ol>
     <li><code>index.html</code><h3>페이지 뼈대 짜기</h3><p>제목, 사진, 링크가 들어간 HTML 한 장.</p></li>
     <li><code>style.css</code><h3>보기 좋게 꾸미기</h3><p>색과 글꼴, 휴대폰에서도 깨지지 않는 배치.</p></li>
@@ -200,7 +203,7 @@ footer p{margin:0 0 6px}
 <section class="hosts" id="hosts"><div class="wrap split">
   <div>
     <h2>진행하는 사람들</h2>
-    <p class="sub">동아리 운영진이 조를 나눠 옆에서 같이 봐 드려요.</p>
+    <p class="sub">운영진 한 명이 여섯 명 정도를 맡아요. 막히면 손 들기 전에 먼저 와서 봐 드려요.</p>
   </div>
   <ul class="roster">
     <li><b>김민서</b><em>1조</em><span>HTML 파트</span></li>
@@ -211,7 +214,7 @@ footer p{margin:0 0 6px}
 
 <section class="apply" id="apply"><div class="wrap">
   <h2>날짜 고르고 신청하기</h2>
-  <p class="sub">신청이 들어올 때마다 회차별 남은 자리가 줄어들어요. 신청하면 확인 메일이 가고 운영진에게도 알림이 옵니다.</p>
+  <p class="sub">자리가 차는 대로 마감해요. 신청하면 확인 메일이 바로 가고, 전날 저녁에 준비물 안내를 한 번 더 보내 드려요.</p>
   <form id="f">
     <fieldset class="dates"><legend>회차</legend><div id="dates" style="display:contents"></div></fieldset>
     <div class="row">
