@@ -1,0 +1,95 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f60224847.jpg",
+   "files": [
+    "photo-f60224847-500.jpg",
+    "photo-f60224847-960.jpg",
+    "photo-f60224847.jpg"
+   ],
+   "id": "f60224847",
+   "alt": "Computer Lab",
+   "by": "GOLDENHARRIER",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Computer_Lab_.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f177206524.jpg",
+   "files": [
+    "photo-f177206524-500.jpg",
+    "photo-f177206524-960.jpg",
+    "photo-f177206524.jpg"
+   ],
+   "id": "f177206524",
+   "alt": "Computer Laboratory",
+   "by": "Kiruthikapalani",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Computer_Laboratory.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f7782945.jpg",
+   "files": [
+    "photo-f7782945-500.jpg",
+    "photo-f7782945-960.jpg",
+    "photo-f7782945.jpg"
+   ],
+   "id": "f7782945",
+   "alt": "Computer Lab at GGI 3",
+   "by": "Vkmandhar",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Computer_Lab_at_GGI_3.JPG",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f30343877.jpg",
+   "files": [
+    "photo-f30343877-500.jpg",
+    "photo-f30343877-960.jpg",
+    "photo-f30343877.jpg"
+   ],
+   "id": "f30343877",
+   "alt": "Backlit keyboard",
+   "by": "Colin",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Backlit_keyboard.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f61739578.jpg",
+   "files": [
+    "photo-f61739578-500.jpg",
+    "photo-f61739578-960.jpg",
+    "photo-f61739578.jpg"
+   ],
+   "id": "f61739578",
+   "alt": "Laptop on desk book stacks (Unsplash)",
+   "by": "freddie marriage fredmarriage",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Laptop_on_desk_book_stacks_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f61684225.jpg",
+   "files": [
+    "photo-f61684225-500.jpg",
+    "photo-f61684225-960.jpg",
+    "photo-f61684225.jpg"
+   ],
+   "id": "f61684225",
+   "alt": "Laptop on a neat desk (Unsplash)",
+   "by": "Norbert Levajsics levajsics",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Laptop_on_a_neat_desk_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

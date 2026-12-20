@@ -4,154 +4,211 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>궤적 수학 과외 샘플</title>
-<meta name="description" content="가상의 고등학생 1:1 수학 과외 모집 랜딩페이지 샘플입니다. 수업 대상, 수업 방식, 겨울방학 8주 커리큘럼, 수업료, 자주 묻는 질문, 상담 신청 폼이 있습니다.">
+<meta name="description" content="고등학생 1:1 수학 과외 모집 랜딩페이지 샘플입니다. 수업 방식, 겨울방학 8주 계획, 수업료, 자주 묻는 질문, 상담 신청 폼이 있습니다.">
+<meta name="theme-color" content="#fbfaf6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1d18);--ink:light-dark(#15221d,#e9f0ec);--board:#173a2e;--chalk:#ffd84d;--mute:light-dark(#4d5e57,#a9bab2);--grid:light-dark(#e3ebe7,#1d2f28);--field:light-dark(#f4f7f5,#172822)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#fbfaf6;--paper:#f1efe7;--ink:#1c2420;--muted:#434c47;--green:#1e6248;--green-d:#164b37;--mark:#f2c230;--line:#1c242022;--wrap:min(1180px,100% - 2*max(5vw,20px))}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit}
-.band{padding-block:clamp(40px,5vw,76px);padding-inline:max(5vw,16px)}
-.in{max-width:1180px;margin-inline:auto}
-.tag{background:var(--chalk);color:#15221d;font-size:13px;text-align:center;padding:6px 16px}
-header{background:var(--board);color:#eef5f1}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px max(5vw,16px)}
-nav b{font-size:20px}
-nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-nav a{text-decoration:none}
-nav a:hover{text-decoration:underline}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(16px,3vw,40px)}
-h1,h2{font-weight:700;line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}
-h1{font-size:clamp(36px,5vw,56px)}
-h2{font-size:clamp(28px,3.5vw,40px)}
-.hero p{font-size:18px;color:#cfe0d8;max-width:30em}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:6px;background:var(--chalk);color:#15221d;font:700 16px "IBM Plex Sans KR",sans-serif;text-decoration:none;cursor:pointer}
-:focus-visible{outline:3px solid #3d8bff;outline-offset:3px}
-.sub{color:var(--mute);max-width:40em}
-.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:24px}
-.who div{border-top:3px solid var(--ink);padding-top:12px}
-.who h3,.steps h3{margin:0 0 6px;font-size:19px}
-.who p,.steps p{margin:0;color:var(--mute)}
-.paper{background-color:var(--field);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
-.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
-.steps li{counter-increment:s;background:var(--bg);padding:20px;border-radius:6px}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--board);color:var(--chalk);font-weight:700;margin-bottom:10px}
-.weeks{margin-top:24px;display:grid;gap:10px}
-.wk{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;align-items:center}
-.bar{background:var(--board);color:#eef5f1;border-radius:4px;padding:10px 14px}
-.fee{background:var(--board);color:#eef5f1}
-.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;margin-top:20px}
-.price strong{display:block;font-size:clamp(34px,4vw,46px);color:var(--chalk);line-height:1.1}
-.price span{color:#cfe0d8}
-details{border-bottom:1px solid var(--grid);padding:14px 0}
-summary{cursor:pointer;font-weight:500;font-size:17px;min-height:28px}
-details p{margin:8px 0 0;color:var(--mute)}
-form{display:grid;gap:16px;max-width:640px;margin-top:20px}
-label{font-weight:500;display:grid;gap:6px}
-input,select,textarea{font:16px "IBM Plex Sans KR",sans-serif;padding:12px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--ink);min-height:48px}
-fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
-legend{font-weight:500;margin-bottom:6px}
-.day{display:inline-flex;align-items:center;gap:6px;font-weight:400;min-height:44px;padding:0 12px;border:1px solid var(--mute);border-radius:6px}
-.day input{min-height:0;width:18px;height:18px}
-#done{display:none;background:var(--chalk);color:#15221d;padding:14px 16px;border-radius:6px}
-footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute)}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.wk{grid-template-columns:1fr;gap:4px}}
+.wrap{width:var(--wrap);margin-inline:auto}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;z-index:20}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+h1,h2,h3{font-family:"IBM Plex Sans KR",sans-serif;font-weight:700;line-height:1.25;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(38px,4.8vw,64px)}
+h2{font-size:clamp(30px,3.2vw,44px);margin-bottom:16px}
+h3{font-size:20px}
+p{margin:0 0 14px}
+.mk{background:linear-gradient(transparent 62%,var(--mark) 62%)}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{font:700 21px/1 "IBM Plex Sans KR",sans-serif;text-decoration:none}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:500;background:linear-gradient(currentColor,currentColor) 12px calc(100% - 10px)/0 1.5px no-repeat;transition:background-size .25s}
+nav a:hover{background-size:calc(100% - 24px) 1.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:6px;background:var(--green);color:#fff;font:700 17px/1 "Noto Sans KR",sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:var(--green-d)}
+.btn:active{transform:translateY(0) scale(.98)}
+nav a.btn{background-image:none;color:#fff;margin-left:8px;min-height:44px;padding:0 18px;font-size:15px}
+.frame{overflow:hidden;border-radius:6px;background:var(--paper)}
+.frame img{transition:transform .5s ease}
+.frame:hover img{transform:scale(1.025)}
+section{padding-block:clamp(64px,9vw,120px)}
+.sub{color:var(--muted);max-width:34em}
+.hero{padding:0;min-height:calc(100svh - 69px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:48px max(4vw,20px) 48px calc((100% - min(1180px,100% - 2*max(5vw,20px)))/2)}
+.hero .txt>p{font-size:19px;color:var(--muted);max-width:28em;margin:0}
+.hero .frame{border-radius:0;min-height:420px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin:0}
+.facts div{font-size:15px;color:var(--muted)}
+.facts b{display:block;font:700 22px/1.3 "IBM Plex Sans KR",sans-serif;color:var(--ink)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .txt>*{animation:rise .7s ease both}
+.hero .txt>*:nth-child(2){animation-delay:.08s}.hero .txt>*:nth-child(3){animation-delay:.16s}.hero .txt>*:nth-child(4){animation-delay:.24s}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.fit ol{list-style:none;margin:28px 0 0;padding:0;counter-reset:n}
+.fit li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;gap:4px 16px;padding:20px 0;border-top:1px solid var(--line)}
+.fit li::before{content:counter(n,decimal-leading-zero);font:700 15px/1.9 "IBM Plex Sans KR",sans-serif;color:var(--green)}
+.fit li p{grid-column:2;margin:0;color:var(--muted)}
+.fit .frame{aspect-ratio:4/5}
+.how{background:var(--paper)}
+.steps{list-style:none;margin:32px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.steps li span{font:700 15px/1.9 "IBM Plex Sans KR",sans-serif;color:var(--green)}
+.steps li p{margin:4px 0 0;color:var(--muted)}
+.how .frame{aspect-ratio:4/3}
+.plan table{width:100%;border-collapse:collapse;margin-top:28px;font-size:17px}
+.plan th,.plan td{text-align:left;padding:16px 12px;border-top:1px solid var(--line);vertical-align:top}
+.plan th{width:120px;font:700 15px/1.7 "IBM Plex Sans KR",sans-serif;color:var(--green);white-space:nowrap;padding-left:0}
+.plan tr:last-child td{font-weight:700}
+.fee{background:var(--ink);color:#f3f1ea}
+.fee .sub{color:#c9cec9}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;border-top:1px solid #fff3}
+.tiers div{padding:24px 24px 8px 0}
+.tiers div+div{padding-left:24px;border-left:1px solid #fff3}
+.tiers b{display:block;font:700 26px/1.3 "IBM Plex Sans KR",sans-serif;color:#fff;margin:6px 0 8px}
+.tiers span{font-size:15px;color:var(--mark);font-weight:700}
+.tiers p{color:#c9cec9;font-size:15px}
+.fee .btn{background:var(--mark);color:var(--ink);margin-top:24px}
+.fee .btn:hover{background:#ffd54a}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-weight:700;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;font-weight:400;color:var(--green);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin:0 0 20px;max-width:40em}
+.apply{background:var(--paper)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid #1c242033;border-radius:6px;background:#fff;color:var(--ink);min-height:50px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px #1e624833}
+fieldset{grid-column:1/-1;border:0;margin:0;padding:0}
+legend{font-weight:500;font-size:15px;margin-bottom:8px}
+.days{display:flex;gap:8px;flex-wrap:wrap}
+.days label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1.5px solid #1c242033;border-radius:6px;background:#fff;cursor:pointer}
+.days input{min-height:0;width:18px;height:18px;accent-color:var(--green)}
+.full{grid-column:1/-1}
+#done{grid-column:1/-1;display:none;background:#fff;border-left:4px solid var(--green);padding:14px 16px;margin:0}
+footer{padding:36px 0 48px;font-size:14px;color:var(--muted)}
+footer p{margin:0 0 6px}
+@media(max-width:900px){.split{grid-template-columns:1fr}.tiers{grid-template-columns:1fr}.tiers div+div{padding-left:0;border-left:0;border-top:1px solid #fff3}}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero .txt{padding:40px max(5vw,20px)}.hero .frame{min-height:0;aspect-ratio:3/2;order:-1}nav li:not(:last-child){display:none}}
+@media(max-width:560px){form{grid-template-columns:1fr}.steps li{grid-template-columns:1fr;gap:0}.plan th{width:84px}main .btn{width:100%}}
 </style>
 </head>
 <body>
-<div class="tag">포트폴리오 샘플 페이지입니다. 과외 이름, 연락처, 가격은 모두 예시입니다.</div>
-<header>
-<nav><b>궤적 수학 1:1</b><ul><li><a href="#how">수업 방식</a></li><li><a href="#plan">커리큘럼</a></li><li><a href="#fee">수업료</a></li><li><a href="#apply">상담 신청</a></li></ul></nav>
-<section class="band" style="padding-top:0"><div class="in hero">
-  <div>
-    <h1>틀린 문제를 다시 풀 수 있을 때까지 같이 봅니다</h1>
+<a class="skip" href="#fit">본문으로 건너뛰기</a>
+<header><div class="wrap bar">
+  <a class="logo" href="#top">궤적 수학 1:1</a>
+  <nav aria-label="주요 메뉴"><ul><li><a href="#how">수업 방식</a></li><li><a href="#plan">8주 계획</a></li><li><a href="#fee">수업료</a></li><li><a class="btn" href="#apply">상담 신청</a></li></ul></nav>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="txt">
+    <h1>틀린 문제를 <span class="mk">다시 풀 수 있을 때까지</span> 같이 봅니다</h1>
     <p>고1·고2 내신과 겨울방학 선행을 1:1로 수업해요. 매 수업 끝에 오늘 틀린 유형만 모은 숙제를 드립니다.</p>
-    <a class="btn" href="#apply">무료 상담 신청</a>
+    <div><a class="btn" href="#apply">무료 상담 신청하기</a></div>
+    <div class="facts"><div><b>주 2회 40만 원</b>회당 90분</div><div><b>첫 상담 무료</b>30분 진단 문제</div></div>
   </div>
-  <svg viewBox="0 0 480 360" role="img" aria-label="좌표평면 위의 포물선과 접선 그래프">
-    <rect width="480" height="360" rx="10" fill="#1f4a3b"/>
-    <g stroke="#ffffff1c">
-      <path d="M40 0v360M80 0v360M120 0v360M160 0v360M200 0v360M280 0v360M320 0v360M360 0v360M400 0v360M440 0v360"/>
-      <path d="M0 40h480M0 80h480M0 120h480M0 160h480M0 200h480M0 280h480M0 320h480"/>
-    </g>
-    <path d="M240 10v340M10 240h460" stroke="#eef5f1aa" stroke-width="2"/>
-    <path d="M80 30Q240 450 400 30" fill="none" stroke="#eef5f1" stroke-width="4"/>
-    <path d="M286 256L418 18" stroke="#ffd84d" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="350" cy="141" r="8" fill="#ffd84d"/>
-    <text x="366" y="160" fill="#ffd84d" font-size="20" font-family="IBM Plex Sans KR,sans-serif">접점</text>
-    <text x="100" y="60" fill="#eef5f1" font-size="20" font-family="IBM Plex Sans KR,sans-serif">y = x²</text>
-  </svg>
-</div></section>
-</header>
+  <div class="frame"><img src="assets/img/photo-d183.jpg" srcset="assets/img/photo-d183-960.jpg 960w, assets/img/photo-d183.jpg 1280w" sizes="(max-width: 820px) 100vw, 46vw" width="1280" height="853" alt="나무 책상 위에 펼친 노트와 연필" fetchpriority="high" data-source="library-057" data-subject="hero"></div>
+</section>
 
-<section class="band"><div class="in">
-  <h2>이런 학생과 잘 맞아요</h2>
-  <div class="who">
-    <div><h3>개념은 아는데 시험에서 틀려요</h3><p>풀이를 말로 설명하게 해서 어디서 막히는지 먼저 찾습니다.</p></div>
-    <div><h3>방학 동안 다음 학기를 미리 보고 싶어요</h3><p>8주 안에 다음 학기 범위를 한 번 끝내고 기본 문제까지 풉니다.</p></div>
-    <div><h3>학원 진도를 못 따라가요</h3><p>학원 교재를 같이 보면서 빠진 앞 단원부터 메워요.</p></div>
+<section class="fit" id="fit"><div class="wrap split">
+  <div>
+    <h2>이런 학생과 잘 맞아요</h2>
+    <p class="sub">세 경우 모두 첫 상담에서 진단 문제를 풀어 보고 시작해요.</p>
+    <ol>
+      <li><h3>개념은 아는데 시험에서 틀려요</h3><p>풀이를 말로 설명하게 해서 어디서 막히는지 먼저 찾습니다.</p></li>
+      <li><h3>방학 동안 다음 학기를 미리 보고 싶어요</h3><p>8주 안에 다음 학기 범위를 한 번 끝내고 기본 문제까지 풉니다.</p></li>
+      <li><h3>학원 진도를 못 따라가요</h3><p>학원 교재를 같이 보면서 빠진 앞 단원부터 메워요.</p></li>
+    </ol>
   </div>
+  <div class="frame"><img src="assets/img/photo-c877-960.jpg" srcset="assets/img/photo-c877-960.jpg 960w, assets/img/photo-c877-1280.jpg 1280w" sizes="(max-width: 900px) 100vw, 45vw" width="960" height="641" alt="책상 위에 쌓아 둔 문제집과 교재들" loading="lazy" data-source="library-057"></div>
 </div></section>
 
-<section class="band paper" id="how"><div class="in">
-  <h2>한 번 수업은 이렇게 흘러가요</h2>
-  <ol class="steps">
-    <li><h3>숙제 확인</h3><p>틀린 문제를 학생이 먼저 설명해요.</p></li>
-    <li><h3>새 개념</h3><p>예제 두세 개로 개념을 잡습니다.</p></li>
-    <li><h3>혼자 풀기</h3><p>20분 동안 직접 풀고 바로 채점해요.</p></li>
-    <li><h3>오답 숙제</h3><p>오늘 틀린 유형만 모아 다음 시간까지.</p></li>
-  </ol>
+<section class="how" id="how"><div class="wrap split">
+  <div>
+    <h2>한 번 수업은 이렇게 흘러가요</h2>
+    <p class="sub">90분 수업을 늘 같은 순서로 진행해요.</p>
+    <ol class="steps">
+      <li><span>숙제 확인</span><div><h3>틀린 문제를 학생이 먼저 설명해요</h3><p>설명이 막히는 곳이 오늘 다시 볼 곳이에요.</p></div></li>
+      <li><span>새 개념</span><div><h3>예제 두세 개로 개념을 잡아요</h3></div></li>
+      <li><span>혼자 풀기</span><div><h3>20분 동안 직접 풀고 바로 채점해요</h3></div></li>
+      <li><span>오답 숙제</span><div><h3>오늘 틀린 유형만 모아 다음 시간까지</h3></div></li>
+    </ol>
+  </div>
+  <div class="frame"><img src="assets/img/photo-f2993088-960.jpg" width="960" height="720" alt="풀이와 그래프가 빼곡히 적힌 모눈 노트" loading="lazy" data-source="stand-in"></div>
 </div></section>
 
-<section class="band" id="plan"><div class="in">
+<section class="plan" id="plan"><div class="wrap">
   <h2>겨울방학 8주 계획</h2>
   <p class="sub">고1 공통수학2 기준이에요. 학생 진도에 따라 주차는 바뀔 수 있어요.</p>
-  <div class="weeks" id="weeks"></div>
+  <table>
+    <tr><th>1–2주</th><td>다항식의 연산과 나머지정리</td></tr>
+    <tr><th>3주</th><td>인수분해</td></tr>
+    <tr><th>4–5주</th><td>복소수와 이차방정식</td></tr>
+    <tr><th>6주</th><td>이차방정식과 이차함수</td></tr>
+    <tr><th>7주</th><td>여러 가지 방정식과 부등식</td></tr>
+    <tr><th>8주</th><td>총정리와 실전 모의 시험</td></tr>
+  </table>
 </div></section>
 
-<section class="band fee" id="fee"><div class="in">
+<section class="fee" id="fee"><div class="wrap">
   <h2>수업료</h2>
-  <div class="price">
-    <div><strong>주 2회 · 월 40만 원</strong><span>회당 90분, 교재비 별도</span></div>
-    <div><strong>주 1회 · 월 22만 원</strong><span>회당 90분, 내신 대비 기간만 가능</span></div>
-    <div><strong>첫 상담 무료</strong><span>30분 진단 문제 후 수업 계획을 드려요</span></div>
+  <p class="sub">교재비는 따로예요.</p>
+  <div class="tiers">
+    <div><span>주 2회</span><b>월 40만 원</b><p>회당 90분</p></div>
+    <div><span>주 1회</span><b>월 22만 원</b><p>회당 90분, 내신 대비 기간만 가능</p></div>
+    <div><span>첫 상담</span><b>무료</b><p>30분 진단 문제 후 수업 계획을 드려요</p></div>
+  </div>
+  <a class="btn" href="#apply">상담 날짜 잡기</a>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap split">
+  <h2>자주 묻는 질문</h2>
+  <div>
+    <details><summary>대면인가요, 화상인가요?</summary><p>둘 다 가능해요. 화상 수업은 태블릿 화면을 공유하며 진행합니다.</p></details>
+    <details><summary>교재는 어떻게 정하나요?</summary><p>첫 상담에서 진단 문제를 풀어 보고 학생 수준에 맞는 교재를 함께 고릅니다.</p></details>
+    <details><summary>수업을 빠지면요?</summary><p>하루 전까지 말씀해 주시면 같은 주 안에 보강을 잡아 드려요.</p></details>
+    <details><summary>성적표를 보내야 하나요?</summary><p>필수는 아니지만 최근 시험지가 있으면 약한 단원을 더 빨리 찾을 수 있어요.</p></details>
   </div>
 </div></section>
 
-<section class="band"><div class="in">
-  <h2>자주 묻는 질문</h2>
-  <div id="faq"></div>
-</div></section>
-
-<section class="band paper" id="apply"><div class="in">
-  <h2>상담 신청</h2>
-  <p class="sub">남겨 주시면 하루 안에 문자로 연락드려요. 실제 제작 시에는 신청 내용이 구글 시트에 바로 쌓이도록 연결합니다.</p>
+<section class="apply" id="apply"><div class="wrap split">
+  <div>
+    <h2>상담 신청</h2>
+    <p class="sub">남겨 주시면 하루 안에 문자로 연락드려요.</p>
+  </div>
   <form id="f">
     <label>학생 이름<input id="name" name="name" required autocomplete="name"></label>
     <label>학년<select id="grade" name="grade"><option>고1</option><option>고2</option><option>중3</option></select></label>
-    <label>보호자 연락처<input id="phone" name="phone" type="tel" required placeholder="010-0000-0000" autocomplete="tel"></label>
-    <fieldset><legend>가능한 요일</legend><span id="days"></span></fieldset>
-    <label>궁금한 점<textarea id="memo" name="memo" rows="3"></textarea></label>
-    <button class="btn" type="submit">상담 신청하기</button>
+    <label class="full">보호자 연락처<input id="phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel"></label>
+    <fieldset><legend>가능한 요일</legend><div class="days">
+      <label><input type="checkbox" name="day" value="월">월</label><label><input type="checkbox" name="day" value="화">화</label><label><input type="checkbox" name="day" value="수">수</label><label><input type="checkbox" name="day" value="목">목</label><label><input type="checkbox" name="day" value="금">금</label><label><input type="checkbox" name="day" value="토">토</label>
+    </div></fieldset>
+    <label class="full">궁금한 점<textarea id="memo" name="memo" rows="3"></textarea></label>
+    <div class="full"><button class="btn" type="submit">상담 신청 보내기</button></div>
     <p id="done" role="status"></p>
   </form>
 </div></section>
+</main>
 
-<footer>궤적 수학 1:1은 랜딩페이지 제작 포트폴리오를 위해 만든 가상의 과외입니다. 이 구성은 DELUXE 패키지(8개 섹션, 신청 폼) 예시예요.</footer>
-
+<footer><div class="wrap">
+  <p>랜딩페이지 제작 포트폴리오용 샘플이에요. 과외 이름과 가격은 예시이고, 신청은 실제로 전송되지 않아요. DELUXE 패키지(8섹션, 신청 폼) 구성입니다.</p>
+  <p id="credits">사진: <a href="https://commons.wikimedia.org/wiki/File:Close-up_of_stacked_books._(51539890528).jpg">Nenad Stojkovic</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Tabel_day_1_(Unsplash).jpg">Jan Kahánek</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:2000_Notebook,_Pages_4-5.jpg">Tobin from Rochester</a> (NY, USA, CC BY-SA 2.0), Wikimedia Commons</p>
+</div></footer>
 <script>
-{
-const weeks=[["1–2주","다항식의 연산과 나머지정리"],["3주","인수분해"],["4–5주","복소수와 이차방정식"],["6주","이차방정식과 이차함수"],["7주","여러 가지 방정식과 부등식"],["8주","총정리와 실전 모의 시험"]];
-document.getElementById("weeks").innerHTML=weeks.map(([w,t])=>`<div class="wk"><b>${w}</b><div class="bar">${t}</div></div>`).join("");
-const faq=[["대면인가요, 화상인가요?","둘 다 가능해요. 화상 수업은 태블릿 화면을 공유하며 진행합니다."],["교재는 어떻게 정하나요?","첫 상담에서 진단 문제를 풀어 보고 학생 수준에 맞는 교재를 함께 고릅니다."],["수업을 빠지면요?","하루 전까지 말씀해 주시면 같은 주 안에 보강을 잡아 드려요."],["성적표를 보내야 하나요?","필수는 아니지만 최근 시험지가 있으면 약한 단원을 더 빨리 찾을 수 있어요."]];
-document.getElementById("faq").innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
-document.getElementById("days").outerHTML=["월","화","수","목","금","토"].map((d,i)=>`<label class="day"><input type="checkbox" id="d${i}" value="${d}">${d}</label>`).join("");
 const f=document.getElementById("f"),done=document.getElementById("done");
-f.addEventListener("submit",e=>{e.preventDefault();const n=document.getElementById("name").value.trim();done.textContent=`${n} 학생 상담 신청을 받았어요. 샘플 페이지라 실제로 전송되지는 않아요.`;done.style.display="block";f.reset();});
-}
+f.addEventListener("submit",e=>{e.preventDefault();const n=document.getElementById("name").value.trim();done.textContent=`${n} 학생 상담 신청이 접수된 화면 예시예요. 실제 제작 때는 이 내용이 구글 시트에 한 줄씩 쌓입니다.`;done.style.display="block";f.reset();});
 </script>
 </body>
 </html>

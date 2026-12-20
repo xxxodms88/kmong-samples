@@ -1,0 +1,123 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-c877.jpg",
+   "files": [
+    "photo-c877-500.jpg",
+    "photo-c877-960.jpg",
+    "photo-c877-1280.jpg",
+    "photo-c877.jpg"
+   ],
+   "id": "c877",
+   "alt": "Close-up of soft-focus stacked books showing page edges and covers with no readable spines",
+   "by": "Nenad Stojkovic",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Close-up_of_stacked_books._(51539890528).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-d185.jpg",
+   "files": [
+    "photo-d185-500.jpg",
+    "photo-d185-960.jpg",
+    "photo-d185.jpg"
+   ],
+   "id": "d185",
+   "alt": "Macro of a pale blue-grey spiral binding arching over a cream notebook, the rest in soft blur",
+   "by": "Dietmar Rabich",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Spiralbinder%C3%BCcken_--_2022_--_9739.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-c822.jpg",
+   "files": [
+    "photo-c822-500.jpg",
+    "photo-c822-960.jpg",
+    "photo-c822.jpg"
+   ],
+   "id": "c822",
+   "alt": "Two sharpened grey pencils lying diagonally at the left edge of a flat, saturated yellow background",
+   "by": "Joanna Kosinska",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Minimal_pencils_on_yellow_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-d183.jpg",
+   "files": [
+    "photo-d183-500.jpg",
+    "photo-d183-960.jpg",
+    "photo-d183.jpg"
+   ],
+   "id": "d183",
+   "alt": "Open blank notebook with a ribbon marker and a pencil lying across the pages on a dark wooden table",
+   "by": "Jan Kahánek",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Tabel_day_1_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f76577489.jpg",
+   "files": [
+    "photo-f76577489-500.jpg",
+    "photo-f76577489-960.jpg",
+    "photo-f76577489.jpg"
+   ],
+   "id": "f76577489",
+   "alt": "Studying books",
+   "by": "Kulttuurinavigaattori",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Studying_books.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f136700517-960.jpg",
+   "files": [
+    "photo-f136700517-500.jpg",
+    "photo-f136700517-960.jpg"
+   ],
+   "id": "f136700517",
+   "alt": "Studying together",
+   "by": "Doyanmoto",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Studying_together.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f2993088-960.jpg",
+   "files": [
+    "photo-f2993088-500.jpg",
+    "photo-f2993088-960.jpg"
+   ],
+   "id": "f2993088",
+   "alt": "2000 Notebook, Pages 4-5",
+   "by": "Tobin from Rochester, NY, USA",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2000_Notebook,_Pages_4-5.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f46812754-960.jpg",
+   "files": [
+    "photo-f46812754-500.jpg",
+    "photo-f46812754-960.jpg"
+   ],
+   "id": "f46812754",
+   "alt": "Non-photo-blue-pencil",
+   "by": "Amy Lavine",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Non-photo-blue-pencil.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
