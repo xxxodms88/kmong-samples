@@ -6,16 +6,13 @@
 <title>볕결 카페 샘플</title>
 <meta name="description" content="연남동 감성 카페 랜딩페이지 샘플입니다. 메뉴, 매장 사진, 영업시간과 찾아오는 길이 한 페이지에 있습니다.">
 <meta name="theme-color" content="#f3eee6">
-<link rel="preload" href="assets/fonts/hahmlet.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/pretendard-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/hero.jpg" as="image">
 <style>
-@font-face{font-family:"Hahmlet";font-weight:100 900;src:url(assets/fonts/hahmlet.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Pretendard";font-weight:300;src:url(assets/fonts/pretendard-300.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Pretendard";font-weight:400;src:url(assets/fonts/pretendard-400.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Pretendard";font-weight:500;src:url(assets/fonts/pretendard-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Pretendard";font-weight:100 900;src:url(assets/fonts/pretendard-var.woff2) format("woff2-variations"),url(assets/fonts/pretendard-var.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Cormorant";font-weight:300 700;src:url(assets/fonts/cormorant.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Cormorant";font-style:italic;font-weight:300 700;src:url(assets/fonts/cormorant-italic.woff2) format("woff2");font-display:swap}
-:root{--bg:#f3eee6;--alt:#e9e1d4;--ink:#1f1b16;--muted:#6b6055;--esp:#241e19;--sun:#9c6530;--line:#1f1b1620;--wrap:min(1240px,100% - 2*max(5vw,20px));--serif:"Hahmlet","Pretendard",serif}
+:root{--bg:#f3eee6;--alt:#e9e1d4;--ink:#1f1b16;--muted:#6b6055;--esp:#241e19;--sun:#9c6530;--line:#1f1b1620;--wrap:min(1240px,100% - 2*max(5vw,20px));--kr:"Pretendard",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:400 17px/1.75 "Pretendard",system-ui,sans-serif;overflow-x:clip}
@@ -25,8 +22,8 @@ a{color:inherit}
 .skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 16px;z-index:40}
 .skip:focus{top:12px}
 :focus-visible{outline:2px solid var(--sun);outline-offset:3px}
-h1,h2{font-family:var(--serif);font-weight:300;margin:0}
-h2{font-size:clamp(30px,3.4vw,46px);line-height:1.3;letter-spacing:-.01em}
+h1,h2{font-family:var(--kr);font-weight:650;letter-spacing:-.035em;margin:0}
+h2{font-size:clamp(30px,3.4vw,46px);line-height:1.3}
 p{margin:0 0 14px}
 .en{font-family:"Cormorant",serif;font-style:italic;font-weight:400}
 .label{display:block;font:italic 400 22px/1 "Cormorant",serif;color:var(--sun);margin-bottom:18px}
@@ -59,10 +56,14 @@ nav a:hover,.lnk:hover{background-size:calc(100% - 20px) 1px}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,22,17,.4),rgba(28,22,17,.1) 35%,rgba(28,22,17,.6))}
 .hero .txt{position:absolute;z-index:2;left:0;right:0;bottom:clamp(56px,9vh,110px)}
 .hero .en{font-size:clamp(20px,1.8vw,26px);display:block;margin-bottom:18px;opacity:.92}
-.hero h1{font-size:clamp(42px,6.2vw,92px);line-height:1.18;letter-spacing:-.02em;font-weight:200}
+.hero h1{font-size:clamp(44px,6.4vw,96px);line-height:1.16;letter-spacing:-.03em;font-weight:650}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
-.hero h1 .ln>span{display:block;animation:up 1.1s cubic-bezier(.2,.7,.1,1) both}
-.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
+.hero h1 .ln>span{display:block}
+.c{display:inline-block;white-space:pre;transition:font-weight .35s cubic-bezier(.2,.7,.2,1)}
+.hero h1 .c{animation:up 1s cubic-bezier(.2,.7,.1,1) both;animation-delay:calc(var(--i)*38ms + .1s)}
+.split .c{transform:translateY(.5em);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.1,1),opacity .8s,font-weight .35s;transition-delay:calc(var(--i)*30ms),calc(var(--i)*30ms),0s}
+.split.in .c{transform:none;opacity:1}
+[data-flex]{cursor:default}
 .hero .row{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-top:34px}
 .hero .sub{font-size:17px;font-weight:300;max-width:26em;margin:0;opacity:.95}
 .hero .en,.hero .row{animation:fade 1.2s .45s ease both}
@@ -77,7 +78,7 @@ nav a:hover,.lnk:hover{background-size:calc(100% - 20px) 1px}
 .track{display:flex;width:max-content;animation:slide 48s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
 .track span{padding:0 30px;white-space:nowrap;font:italic 400 22px/1.3 "Cormorant",serif;color:var(--muted)}
-.track span.ko{font:300 17px/1.7 var(--serif);color:var(--ink)}
+.track span.ko{font:600 17px/1.7 var(--kr);letter-spacing:-.02em;color:var(--ink)}
 .track span::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--sun);margin-left:60px;vertical-align:middle}
 @keyframes slide{to{transform:translateX(-50%)}}
 
@@ -85,7 +86,7 @@ section{padding-block:clamp(88px,11vw,160px)}
 
 .story .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
 .story .copy{grid-column:1/span 7}
-.say{font:300 clamp(28px,3.1vw,44px)/1.55 var(--serif);letter-spacing:-.01em;margin:0}
+.say{font:600 clamp(28px,3.1vw,44px)/1.5 var(--kr);letter-spacing:-.025em;margin:0}
 .say .w{color:color-mix(in srgb,var(--ink) 20%,transparent);transition:color .25s}
 .say .w.on{color:var(--ink)}
 .story .note{margin-top:36px;color:var(--muted);font-size:16px;max-width:32em}
@@ -99,7 +100,8 @@ section{padding-block:clamp(88px,11vw,160px)}
 .list{grid-column:1/span 6;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .list button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:2.4em 1fr auto;align-items:baseline;gap:4px 14px;padding:22px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:padding .35s}
 .list .no{font:italic 400 18px/1 "Cormorant",serif;color:var(--muted)}
-.list b{font:300 clamp(22px,2vw,28px)/1.3 var(--serif);transition:color .3s}
+.list b{font:500 clamp(22px,2vw,28px)/1.3 var(--kr);letter-spacing:-.03em;transition:color .3s,font-weight .35s}
+.list button:hover b,.list button[aria-pressed=true] b{font-weight:750}
 .list .pr{font-size:16px;font-variant-numeric:tabular-nums;color:var(--muted)}
 .list small{grid-column:2/-1;font-size:16px;color:var(--muted);max-height:0;opacity:0;overflow:hidden;transition:max-height .4s,opacity .4s}
 .list button[aria-pressed=true]{padding-left:14px}
@@ -129,10 +131,10 @@ section{padding-block:clamp(88px,11vw,160px)}
 .wide .clip{position:absolute;inset:0;clip-path:inset(18% 28% 18% 28%);will-change:clip-path}
 .wide .clip::after{content:"";position:absolute;inset:0;background:rgba(24,18,13,.32)}
 .wide .clip img{transform:scale(1.15);will-change:transform;object-position:50% 22%}
-.wide p{position:relative;z-index:2;color:#fff;font:300 clamp(28px,3.6vw,52px)/1.45 var(--serif);text-align:center;margin:0;opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+.wide p{position:relative;z-index:2;color:#fff;font:650 clamp(28px,3.6vw,52px)/1.4 var(--kr);letter-spacing:-.035em;text-align:center;margin:0;opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s;text-shadow:0 2px 30px rgba(0,0,0,.4)}
 .wide.full p{opacity:1;transform:none}
 
-.visit .big{font:200 clamp(44px,7vw,104px)/1.08 var(--serif);letter-spacing:-.02em;margin:22px 0 64px}
+.visit .big{font:300 clamp(44px,7vw,104px)/1.08 var(--kr);letter-spacing:-.045em;margin:22px 0 64px}
 .visit .big a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 98%/0 1px no-repeat;transition:background-size .5s}
 .visit .big a:hover{background-size:100% 1px}
 .visit .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
@@ -150,7 +152,7 @@ section{padding-block:clamp(88px,11vw,160px)}
 
 footer{background:var(--esp);color:#e8e0d3;padding:80px 0 28px}
 .foot{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;font-size:15px}
-.foot .a{grid-column:span 6;font:300 26px/1.5 var(--serif);margin:0}
+.foot .a{grid-column:span 6;font:600 26px/1.5 var(--kr);letter-spacing:-.03em;margin:0}
 .foot .a a{text-decoration:none}
 .foot .a small{display:block;font:300 15px/1.7 "Pretendard",sans-serif;opacity:.8;margin-top:6px}
 .foot ul{grid-column:span 3;list-style:none;margin:0;padding:0}
@@ -213,7 +215,7 @@ footer{background:var(--esp);color:#e8e0d3;padding:80px 0 28px}
  <div class="ph" id="heroPh"><img src="assets/img/hero.jpg" alt="종이 조명이 줄지어 걸린 밝은 카페 안, 긴 원목 테이블과 의자" fetchpriority="high"></div>
  <div class="wrap txt">
   <span class="en">coffee, light and slow afternoons</span>
-  <h1><span class="ln"><span>볕이 오래 머무는</span></span><span class="ln"><span>연남동 작은 카페</span></span></h1>
+  <h1 data-flex="650,900"><span class="ln"><span>볕이 오래 머무는</span></span><span class="ln"><span>연남동 작은 카페</span></span></h1>
   <div class="row">
    <p class="sub">창이 남쪽으로 나 있어서 오후 네 시까지 테이블 위에 햇빛이 들어요.</p>
    <a class="btn" href="#menu">오늘의 메뉴 보기<span aria-hidden="true">→</span></a>
@@ -287,7 +289,7 @@ footer{background:var(--esp);color:#e8e0d3;padding:80px 0 28px}
  <div class="wrap">
   <span class="label">Visit</span>
   <h2>찾아오는 길</h2>
-  <p class="big"><a href="https://map.naver.com/p/search/%EC%97%B0%EB%82%A8%EB%8F%99">서울 마포구 연남동</a></p>
+  <p class="big"><a data-flex="300,800" href="https://map.naver.com/p/search/%EC%97%B0%EB%82%A8%EB%8F%99">서울 마포구 연남동</a></p>
   <div class="grid">
    <div class="info">
     <dl class="hours" id="hours">
@@ -332,6 +334,24 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
  s.querySelector("span").textContent=isOpen?`지금 열려 있어요, ${open[1]}시까지`:"지금은 문을 닫았어요";
  document.querySelectorAll("#hours [data-d]").forEach(e=>{if(e.dataset.d.split(",").includes(String(d)))e.classList.add("today")});
 })();
+
+// split text into characters for the type effects
+const split=el=>{let i=0;el.querySelectorAll(":scope>.ln>span").length?el.querySelectorAll(".ln>span").forEach(s=>wrap(s)):wrap(el);
+ function wrap(n){n.innerHTML=[...n.textContent].map(ch=>`<span class="c" style="--i:${i++}">${ch}</span>`).join("")}};
+document.querySelectorAll("[data-flex],main h2:not(.say)").forEach(split);
+document.querySelectorAll("[data-flex]").forEach(el=>el.setAttribute("aria-label",el.textContent));
+
+// headings rise in letter by letter when they reach the screen
+if(!rm&&"IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.4});
+ document.querySelectorAll("main h2:not(.say)").forEach(h=>{h.classList.add("split");io.observe(h)})}
+
+// letters near the pointer get heavier (variable weight)
+if(!rm&&matchMedia("(hover:hover)").matches)document.querySelectorAll("[data-flex]").forEach(el=>{
+ const [lo,hi]=el.dataset.flex.split(",").map(Number),cs=[...el.querySelectorAll(".c")];let pts=[];
+ el.addEventListener("pointerenter",()=>{pts=cs.map(c=>{const r=c.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]})});
+ el.addEventListener("pointermove",e=>{const R=Math.min(el.getBoundingClientRect().height,160)*1.4;cs.forEach((c,k)=>{const d=Math.hypot(e.clientX-pts[k][0],e.clientY-pts[k][1]);c.style.fontWeight=Math.round(lo+(hi-lo)*Math.max(0,1-d/R))})});
+ el.addEventListener("pointerleave",()=>cs.forEach(c=>c.style.fontWeight=""));
+});
 
 // story words light up as you scroll
 const say=document.getElementById("say");
